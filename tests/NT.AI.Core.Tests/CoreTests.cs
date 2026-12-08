@@ -106,4 +106,51 @@ public sealed class CoreTests
         Assert.Throws<InvalidOperationException>(() =>
             knowledge.AddConnection(new("de_mirage", "A Site", "Unknown")));
     }
+
+    [Fact]
+    public void TeamCommunication_RecordsOwnTeamChatAndMarkers()
+    {
+        var communication = new TeamCommunication("CT");
+
+        var chat = new TeamCommunicationEvent(
+            DateTimeOffset.UtcNow, "player-1", "CT",
+            CommunicationEventType.ChatMessage, "Estou pronto.");
+
+        var marker = new TeamCommunicationEvent(
+            DateTimeOffset.UtcNow, "player-2", "ct",
+            CommunicationEventType.MapMarker, "Marcador recebido.");
+
+        Assert.True(communication.TryRecord(chat));
+        Assert.True(communication.TryRecord(marker));
+        Assert.Equal(2, communication.RecentEvents.Count);
+    }
+
+    [Fact]
+    public void TeamCommunication_IgnoresOtherTeam()
+    {
+        var communication = new TeamCommunication("CT");
+        var enemyMessage = new TeamCommunicationEvent(
+            DateTimeOffset.UtcNow, "player-3", "TR",
+            CommunicationEventType.ChatMessage, "Mensagem de outro time.");
+
+        Assert.False(communication.TryRecord(enemyMessage));
+        Assert.Empty(communication.RecentEvents);
+    }
+
+    [Fact]
+    public void TeamCommunication_KeepsOnlyConfiguredCapacity()
+    {
+        var communication = new TeamCommunication("TR", capacity: 1);
+
+        communication.TryRecord(new(
+            DateTimeOffset.UtcNow, "player-1", "TR",
+            CommunicationEventType.ChatMessage, "Primeira."));
+        communication.TryRecord(new(
+            DateTimeOffset.UtcNow, "player-2", "TR",
+            CommunicationEventType.ChatMessage, "Segunda."));
+
+        Assert.Single(communication.RecentEvents);
+        Assert.Equal("Segunda.", communication.RecentEvents[0].Content);
+    }
+
 }
