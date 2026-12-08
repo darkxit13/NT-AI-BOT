@@ -4,13 +4,13 @@ Inteligência artificial experimental para bots em partidas offline de Counter-S
 
 ## Objetivo
 
-Desenvolver bots com comportamento inspirado em jogadores competitivos, decisões contextualizadas, trabalho em equipe, conhecimento de mapas e utilitárias e dificuldade adaptativa.
+Desenvolver bots com comportamento contextualizado, trabalho em equipe, conhecimento de mapas e dificuldade adaptativa.
 
 ## Estado atual
 
-**Versão:** 0.3 — núcleo tático e primeiros testes preparados.
+**Versão:** 0.4 — núcleo tático, contrato de observação e primeiros testes preparados.
 
-O repositório contém uma biblioteca C# independente do jogo com protótipos de decisão, dificuldade adaptativa, desempenho, memória, coordenação de equipe, papéis táticos e conhecimento de mapas/utilitárias. Também há um projeto inicial de testes automatizados.
+O repositório contém uma biblioteca C# independente do jogo com protótipos de decisão, dificuldade adaptativa, desempenho, memória, coordenação de equipe, papéis táticos e conhecimento de mapas. Também há um projeto inicial de testes automatizados e um contrato para receber observações do servidor.
 
 **Ainda não é um bot funcional dentro do CS2.** O código ainda precisa ser compilado, testado e conectado a uma integração compatível com o servidor do jogo.
 
@@ -18,22 +18,24 @@ O repositório contém uma biblioteca C# independente do jogo com protótipos de
 
 - AdaptiveDifficulty.cs: ajuste gradual de dificuldade a partir de métricas observadas.
 - DecisionEngine.cs: decisões básicas a partir do estado da partida.
-- PlayerPerformance.cs: métricas de desempenho do jogador.
+- PlayerPerformance.cs: métricas de desempenho.
 - BotMemory.cs e MemoryAdvisor.cs: memória limitada e consulta de experiências.
 - TeamTactics.cs: seleção de planos coletivos.
-- BotRole.cs: perfis de comportamento por função tática.
+- BotRole.cs: perfis de comportamento.
 - MapKnowledge.cs: regiões e conexões nomeadas de mapas.
-- UtilityKnowledge.cs e UtilityPlanner.cs: cadastro, busca e seleção de lineups.
+- GameObservation.cs: contrato de observação para o futuro adaptador.
+- UtilityKnowledge.cs e UtilityPlanner.cs: modelos de cadastro e seleção de utilitárias do jogo.
 - tests/NT.AI.Core.Tests: primeiros testes unitários.
 
 ## Arquitetura e documentação
 
 - src/NT.AI.Core: lógica independente do jogo.
 - docs/ARCHITECTURE.md: visão geral da arquitetura.
-- docs/MOBILE_DEVELOPMENT.md: o que pode ser preparado pelo celular e o que exige PC.
+- docs/MOBILE_DEVELOPMENT.md: desenvolvimento pelo celular.
 - docs/UTILITY_DATA_FORMAT.md: formato do catálogo de utilitárias.
 - docs/TEST_PLAN.md: plano de validação.
-- data/utilities/catalog.json: catálogo inicialmente vazio; só adicionar lineups verificadas.
+- docs/CS2_INTEGRATION_RESEARCH.md: pesquisa inicial sobre integração e limitações.
+- data/utilities/catalog.json: catálogo inicialmente vazio.
 
 ## Requisitos
 
@@ -50,10 +52,9 @@ dotnet test
 
 1. Revisar e validar os modelos atuais.
 2. Executar os testes automatizados e corrigir falhas.
-3. Pesquisar e validar a integração técnica com um servidor local de CS2.
-4. Implementar um adaptador para ler o estado permitido da partida.
-5. Implementar execução controlada de ações e testar em partidas offline.
-6. Ampliar os dados de mapas e lineups com informações verificadas.
+3. Fazer uma prova técnica do adaptador no servidor local.
+4. Confirmar quais informações e ações são realmente suportadas pela API.
+5. Validar o comportamento em partidas offline.
 
 ## Desenvolvimento pelo celular
 
