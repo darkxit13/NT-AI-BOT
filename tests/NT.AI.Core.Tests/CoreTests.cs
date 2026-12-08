@@ -44,6 +44,28 @@ public sealed class CoreTests
     }
 
     [Fact]
+    public void DecisionHistory_KeepsOnlyConfiguredCapacity()
+    {
+        var history = new DecisionHistory(capacity: 1);
+        var now = DateTimeOffset.UtcNow;
+
+        history.Add(new(now, "A", BotAction.HoldPosition, "Initial test", 0.5));
+        history.Add(new(now.AddSeconds(1), "B", BotAction.Regroup, "Team regroup", 0.8));
+
+        Assert.Single(history.Records);
+        Assert.Equal("B", history.Records[0].Situation);
+    }
+
+    [Fact]
+    public void DecisionHistory_RejectsConfidenceOutsideRange()
+    {
+        var history = new DecisionHistory();
+
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            history.Add(new(DateTimeOffset.UtcNow, "A", BotAction.HoldPosition, "Test", 1.5)));
+    }
+
+    [Fact]
     public void UtilityKnowledge_FiltersByMapTypeAndSite()
     {
         var knowledge = new UtilityKnowledgeBase();
