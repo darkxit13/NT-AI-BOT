@@ -8,7 +8,7 @@ Desenvolver bots com comportamento contextualizado, trabalho em equipe, conhecim
 
 ## Estado atual
 
-**Versão:** 0.5 — núcleo tático, observação de partida e histórico explicável.
+**Versão:** 0.6 — núcleo de IA, observação e comunicação da própria equipe.
 
 O repositório contém uma biblioteca C# independente do jogo com protótipos de decisão, dificuldade adaptativa, desempenho, memória, histórico de decisões, coordenação de equipe, papéis táticos e conhecimento abstrato de mapas. Também há um projeto inicial de testes automatizados e um contrato para receber observações do servidor.
 
@@ -25,6 +25,7 @@ O repositório contém uma biblioteca C# independente do jogo com protótipos de
 - BotRole.cs: perfis de comportamento.
 - MapKnowledge.cs: regiões e conexões nomeadas de mapas.
 - GameObservation.cs: contrato de observação para o futuro adaptador.
+- TeamCommunication.cs: registra mensagens de chat e eventos de marcação recebidos, filtrando para manter apenas eventos da equipe configurada.
 - tests/NT.AI.Core.Tests: primeiros testes unitários.
 
 ## Arquitetura e documentação
@@ -48,11 +49,12 @@ dotnet test
 
 ## Roadmap
 
-1. Revisar e validar os modelos atuais.
-2. Executar os testes automatizados e corrigir falhas.
-3. Fazer uma prova técnica do adaptador no servidor local.
-4. Confirmar quais informações e ações são realmente suportadas pela API.
-5. Validar o comportamento em partidas offline.
+1. Integrar a captura de mensagens e marcações da equipe ao adaptador do servidor.
+2. Revisar e validar os modelos atuais.
+3. Executar os testes automatizados e corrigir falhas.
+4. Fazer uma prova técnica do adaptador no servidor local.
+5. Confirmar quais informações e ações são realmente suportadas pela API.
+6. Validar o comportamento em partidas offline.
 
 ## Desenvolvimento pelo celular
 
