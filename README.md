@@ -8,9 +8,9 @@ Desenvolver bots com comportamento inspirado em jogadores competitivos, decisõe
 
 ## Estado atual
 
-**Versão:** 0.2 — núcleo tático em desenvolvimento.
+**Versão:** 0.3 — núcleo tático e primeiros testes preparados.
 
-O repositório contém uma biblioteca C# independente do jogo com protótipos de decisão, dificuldade adaptativa, desempenho, memória, coordenação de equipe, papéis táticos e conhecimento de mapas/utilitárias.
+O repositório contém uma biblioteca C# independente do jogo com protótipos de decisão, dificuldade adaptativa, desempenho, memória, coordenação de equipe, papéis táticos e conhecimento de mapas/utilitárias. Também há um projeto inicial de testes automatizados.
 
 **Ainda não é um bot funcional dentro do CS2.** O código ainda precisa ser compilado, testado e conectado a uma integração compatível com o servidor do jogo.
 
@@ -19,34 +19,37 @@ O repositório contém uma biblioteca C# independente do jogo com protótipos de
 - AdaptiveDifficulty.cs: ajuste gradual de dificuldade a partir de métricas observadas.
 - DecisionEngine.cs: decisões básicas a partir do estado da partida.
 - PlayerPerformance.cs: métricas de desempenho do jogador.
-- BotMemory.cs: memória limitada de experiências recentes.
-- MemoryAdvisor.cs: consulta resultados anteriores para sugerir ações.
+- BotMemory.cs e MemoryAdvisor.cs: memória limitada e consulta de experiências.
 - TeamTactics.cs: seleção de planos coletivos.
 - BotRole.cs: perfis de comportamento por função tática.
 - MapKnowledge.cs: regiões e conexões nomeadas de mapas.
-- UtilityKnowledge.cs: cadastro e busca de lineups.
-- UtilityPlanner.cs: seleção de utilitária cadastrada conforme a necessidade tática.
+- UtilityKnowledge.cs e UtilityPlanner.cs: cadastro, busca e seleção de lineups.
+- tests/NT.AI.Core.Tests: primeiros testes unitários.
 
-## Arquitetura
+## Arquitetura e documentação
 
 - src/NT.AI.Core: lógica independente do jogo.
 - docs/ARCHITECTURE.md: visão geral da arquitetura.
 - docs/MOBILE_DEVELOPMENT.md: o que pode ser preparado pelo celular e o que exige PC.
+- docs/UTILITY_DATA_FORMAT.md: formato do catálogo de utilitárias.
+- docs/TEST_PLAN.md: plano de validação.
+- data/utilities/catalog.json: catálogo inicialmente vazio; só adicionar lineups verificadas.
 
 ## Requisitos
 
-- .NET 8 SDK para compilar o núcleo.
+- .NET 8 SDK para compilar o núcleo e executar os testes.
 
-## Compilar (quando estiver no PC)
+## Compilar e testar (quando estiver no PC)
 
 ```bash
 dotnet build
+dotnet test
 ```
 
 ## Roadmap
 
 1. Revisar e validar os modelos atuais.
-2. Criar testes automatizados para decisões, memória e utilitárias.
+2. Executar os testes automatizados e corrigir falhas.
 3. Pesquisar e validar a integração técnica com um servidor local de CS2.
 4. Implementar um adaptador para ler o estado permitido da partida.
 5. Implementar execução controlada de ações e testar em partidas offline.
