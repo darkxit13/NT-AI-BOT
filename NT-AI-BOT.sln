@@ -4,6 +4,8 @@ VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NT.AI.Core", "src\NT.AI.Core\NT.AI.Core.csproj", "{1A0F1B12-8E8C-4A45-9D91-2A7C1F0A0101}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NT.AI.Core.Tests", "tests\NT.AI.Core.Tests\NT.AI.Core.Tests.csproj", "{2B1F2C23-9F9D-4B56-AE02-3B8D2F1B0202}"
+EndProject
 Global
  GlobalSection(SolutionConfigurationPlatforms) = preSolution
   Debug|Any CPU = Debug|Any CPU
@@ -14,5 +16,9 @@ Global
   {1A0F1B12-8E8C-4A45-9D91-2A7C1F0A0101}.Debug|Any CPU.Build.0 = Debug|Any CPU
   {1A0F1B12-8E8C-4A45-9D91-2A7C1F0A0101}.Release|Any CPU.ActiveCfg = Release|Any CPU
   {1A0F1B12-8E8C-4A45-9D91-2A7C1F0A0101}.Release|Any CPU.Build.0 = Release|Any CPU
+  {2B1F2C23-9F9D-4B56-AE02-3B8D2F1B0202}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+  {2B1F2C23-9F9D-4B56-AE02-3B8D2F1B0202}.Debug|Any CPU.Build.0 = Debug|Any CPU
+  {2B1F2C23-9F9D-4B56-AE02-3B8D2F1B0202}.Release|Any CPU.ActiveCfg = Release|Any CPU
+  {2B1F2C23-9F9D-4B56-AE02-3B8D2F1B0202}.Release|Any CPU.Build.0 = Debug|Any CPU
  EndGlobalSection
 EndGlobal
