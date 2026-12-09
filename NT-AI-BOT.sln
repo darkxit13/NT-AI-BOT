@@ -6,6 +6,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NT.AI.Core", "src\NT.AI.Cor
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NT.AI.Core.Tests", "tests\NT.AI.Core.Tests\NT.AI.Core.Tests.csproj", "{2B1F2C23-9F9D-4B56-AE02-3B8D2F1B0202}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NT.AI.Plugin", "src\\NT.AI.Plugin\\NT.AI.Plugin.csproj", "{3C2A3D34-A0AE-4C67-BF13-4C9E3F2C0303}"
+EndProject
 Global
  GlobalSection(SolutionConfigurationPlatforms) = preSolution
   Debug|Any CPU = Debug|Any CPU
@@ -20,5 +22,9 @@ Global
   {2B1F2C23-9F9D-4B56-AE02-3B8D2F1B0202}.Debug|Any CPU.Build.0 = Debug|Any CPU
   {2B1F2C23-9F9D-4B56-AE02-3B8D2F1B0202}.Release|Any CPU.ActiveCfg = Release|Any CPU
   {2B1F2C23-9F9D-4B56-AE02-3B8D2F1B0202}.Release|Any CPU.Build.0 = Release|Any CPU
+  {3C2A3D34-A0AE-4C67-BF13-4C9E3F2C0303}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+  {3C2A3D34-A0AE-4C67-BF13-4C9E3F2C0303}.Debug|Any CPU.Build.0 = Debug|Any CPU
+  {3C2A3D34-A0AE-4C67-BF13-4C9E3F2C0303}.Release|Any CPU.ActiveCfg = Release|Any CPU
+  {3C2A3D34-A0AE-4C67-BF13-4C9E3F2C0303}.Release|Any CPU.Build.0 = Release|Any CPU
  EndGlobalSection
 EndGlobal
