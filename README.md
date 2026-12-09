@@ -8,7 +8,7 @@ Desenvolver bots com comportamento contextualizado, trabalho em equipe, conhecim
 
 ## Estado atual
 
-**Versão:** 0.6 — núcleo de IA, observação e comunicação da própria equipe.
+**Versão:** 0.7 — núcleo de IA, comunicação da equipe e projeto inicial de plugin.
 
 O repositório contém uma biblioteca C# independente do jogo com protótipos de decisão, dificuldade adaptativa, desempenho, memória, histórico de decisões, coordenação de equipe, papéis táticos e conhecimento abstrato de mapas. Também há um projeto inicial de testes automatizados e um contrato para receber observações do servidor.
 
@@ -26,6 +26,7 @@ O repositório contém uma biblioteca C# independente do jogo com protótipos de
 - MapKnowledge.cs: regiões e conexões nomeadas de mapas.
 - GameObservation.cs: contrato de observação para o futuro adaptador.
 - TeamCommunication.cs: registra mensagens de chat e eventos de marcação recebidos, filtrando para manter apenas eventos da equipe configurada.
+- src/NT.AI.Plugin: projeto inicial de plugin CounterStrikeSharp (.dll), atualmente apenas registra o carregamento.
 - tests/NT.AI.Core.Tests: primeiros testes unitários.
 
 ## Arquitetura e documentação
@@ -35,6 +36,7 @@ O repositório contém uma biblioteca C# independente do jogo com protótipos de
 - docs/MOBILE_DEVELOPMENT.md: desenvolvimento pelo celular.
 - docs/TEST_PLAN.md: plano de validação.
 - docs/CS2_INTEGRATION_RESEARCH.md: pesquisa inicial sobre integração e limitações.
+- docs/PLUGIN_BUILD.md: compilação, instalação de teste e limitações do plugin.
 
 ## Requisitos
 
