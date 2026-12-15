@@ -1,22 +1,23 @@
-using System.Diagnostics;
+using System.Reflection;
 
 Console.Title = "NT AI BOT Setup";
 Console.WriteLine("==================================");
 Console.WriteLine("        NT AI BOT - Setup");
 Console.WriteLine("==================================");
 Console.WriteLine();
-Console.WriteLine("Este instalador copia o plugin para a pasta escolhida.");
-Console.WriteLine("Ele nao inicia o servidor nem configura o CounterStrikeSharp.");
+Console.WriteLine("Instalador independente: os arquivos do plugin estao dentro deste EXE.");
+Console.WriteLine("Ele nao instala o servidor nem o CounterStrikeSharp.");
 Console.WriteLine();
 
-var baseDirectory = AppContext.BaseDirectory;
-var pluginSource = Path.Combine(baseDirectory, "plugin");
+var assembly = Assembly.GetExecutingAssembly();
+const string resourcePrefix = "NT.AI.Setup.PluginFiles/";
+var resources = assembly.GetManifestResourceNames()
+    .Where(name => name.StartsWith(resourcePrefix, StringComparison.Ordinal))
+    .ToArray();
 
-if (!Directory.Exists(pluginSource) ||
-    !Directory.EnumerateFiles(pluginSource, "*.dll", SearchOption.TopDirectoryOnly).Any())
+if (resources.Length == 0)
 {
-    Console.WriteLine("ERRO: pasta 'plugin' nao encontrada ou sem DLL.");
-    Console.WriteLine("Extraia o pacote completo antes de executar Setup.exe.");
+    Console.WriteLine("ERRO: este EXE nao contem os arquivos do plugin.");
     Pause();
     return 1;
 }
@@ -35,24 +36,29 @@ if (string.IsNullOrWhiteSpace(destinationRoot))
 
 try
 {
-    Directory.CreateDirectory(destinationRoot);
     var destination = Path.Combine(destinationRoot, "NT-AI-BOT");
     Directory.CreateDirectory(destination);
 
-    foreach (var sourceFile in Directory.EnumerateFiles(pluginSource, "*", SearchOption.AllDirectories))
+    foreach (var resourceName in resources)
     {
-        var relative = Path.GetRelativePath(pluginSource, sourceFile);
-        var target = Path.Combine(destination, relative);
+        var relativePath = resourceName[resourcePrefix.Length..]
+            .Replace('/', Path.DirectorySeparatorChar)
+            .Replace('\\', Path.DirectorySeparatorChar);
+        var target = Path.Combine(destination, relativePath);
         Directory.CreateDirectory(Path.GetDirectoryName(target)!);
-        File.Copy(sourceFile, target, overwrite: true);
+
+        using var input = assembly.GetManifestResourceStream(resourceName)
+            ?? throw new InvalidOperationException($"Recurso nao encontrado: {resourceName}");
+        using var output = File.Create(target);
+        input.CopyTo(output);
     }
 
     Console.WriteLine();
-    Console.WriteLine("Arquivos copiados para:");
+    Console.WriteLine("Plugin instalado em:");
     Console.WriteLine(destination);
     Console.WriteLine();
-    Console.WriteLine("Reinicie o servidor para testar o carregamento do plugin.");
-    Console.WriteLine("Esta versao e experimental e apenas confirma o carregamento.");
+    Console.WriteLine("Reinicie o servidor para testar o carregamento.");
+    Console.WriteLine("Versao experimental: este plugin ainda nao controla nem substitui os bots nativos.");
     Pause();
     return 0;
 }
