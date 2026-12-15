@@ -18,10 +18,10 @@ jobs:
     runs-on: windows-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup .NET 8
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v5
         with:
           dotnet-version: 8.0.x
 
@@ -50,14 +50,14 @@ jobs:
           if (!(Test-Path "installer/output/NT-AI-BOT-Setup.exe")) { throw "Installer executable was not produced." }
 
       - name: Upload installer
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: NT-AI-BOT-Windows-Setup
           path: installer/output/NT-AI-BOT-Setup.exe
           if-no-files-found: error
 
       - name: Upload plugin files
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: NT-AI-BOT-Plugin-DLL
           path: package/NT-AI-BOT/**
