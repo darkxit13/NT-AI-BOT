@@ -1,0 +1,64 @@
+name: Build NT AI BOT
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "NT-AI-BOT.sln"
+      - "installer/**"
+      - ".github/workflows/build-release.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore
+        run: dotnet restore NT-AI-BOT.sln
+
+      - name: Build
+        run: dotnet build NT-AI-BOT.sln --configuration Release --no-restore
+
+      - name: Publish plugin files
+        shell: pwsh
+        run: |
+          $source = "src/NT.AI.Plugin/bin/Release/net8.0"
+          $target = "package/NT-AI-BOT"
+          if (!(Test-Path $source)) { throw "Plugin build output not found: $source" }
+          New-Item -ItemType Directory -Force -Path $target | Out-Null
+          Copy-Item "$source/*" $target -Recurse -Force
+          if (!(Test-Path "$target/NT.AI.Plugin.dll")) { throw "NT.AI.Plugin.dll was not produced." }
+
+      - name: Install Inno Setup
+        run: choco install innosetup --yes --no-progress
+
+      - name: Build Windows installer
+        run: |
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" "installer/NT-AI-BOT.iss"
+          if (!(Test-Path "installer/output/NT-AI-BOT-Setup.exe")) { throw "Installer executable was not produced." }
+
+      - name: Upload installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: NT-AI-BOT-Windows-Setup
+          path: installer/output/NT-AI-BOT-Setup.exe
+          if-no-files-found: error
+
+      - name: Upload plugin files
+        uses: actions/upload-artifact@v4
+        with:
+          name: NT-AI-BOT-Plugin-DLL
+          path: package/NT-AI-BOT/**
+          if-no-files-found: error
