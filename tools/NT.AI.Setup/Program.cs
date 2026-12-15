@@ -1,13 +1,51 @@
 using System.Reflection;
 
-Console.Title = "NT AI BOT Setup";
-Console.WriteLine("==================================");
-Console.WriteLine("        NT AI BOT - Setup");
-Console.WriteLine("==================================");
+Console.Title = "NT AI BOT - Verificacao e Instalacao";
+Console.WriteLine("==============================================");
+Console.WriteLine("       NT AI BOT - Verificacao e Instalacao");
+Console.WriteLine("==============================================");
 Console.WriteLine();
-Console.WriteLine("Instalador independente: os arquivos do plugin estao dentro deste EXE.");
-Console.WriteLine("Ele nao instala o servidor nem o CounterStrikeSharp.");
+Console.WriteLine("IMPORTANTE:");
+Console.WriteLine("Esta versao do NT AI BOT e um plugin de servidor CounterStrikeSharp.");
+Console.WriteLine("Ela NAO pode ser instalada diretamente na pasta comum do CS2 da Steam");
+Console.WriteLine("nem substitui a IA nativa em partidas offline locais.");
 Console.WriteLine();
+Console.WriteLine("Para instalar, e necessario ter um servidor CS2 dedicado com");
+Console.WriteLine("Metamod:Source e CounterStrikeSharp ja instalados.");
+Console.WriteLine();
+
+Console.Write("Cole a pasta raiz do servidor CS2 (ou pressione ENTER para sair): ");
+var serverRoot = Console.ReadLine()?.Trim().Trim('"');
+
+if (string.IsNullOrWhiteSpace(serverRoot))
+{
+    Console.WriteLine("Instalacao cancelada.");
+    Pause();
+    return 0;
+}
+
+serverRoot = Path.GetFullPath(serverRoot);
+var addonsPath = Path.Combine(serverRoot, "game", "csgo", "addons");
+var metamodPath = Path.Combine(addonsPath, "metamod");
+var cssPath = Path.Combine(addonsPath, "counterstrikesharp");
+var pluginsPath = Path.Combine(cssPath, "plugins");
+
+if (!Directory.Exists(serverRoot) ||
+    !Directory.Exists(metamodPath) ||
+    !Directory.Exists(cssPath))
+{
+    Console.WriteLine();
+    Console.WriteLine("NAO FOI POSSIVEL VALIDAR UM SERVIDOR COMPATIVEL.");
+    Console.WriteLine("Nao encontrei as pastas esperadas:");
+    Console.WriteLine(metamodPath);
+    Console.WriteLine(cssPath);
+    Console.WriteLine();
+    Console.WriteLine("Nao criei pastas falsas e nenhum arquivo foi copiado.");
+    Console.WriteLine("A pasta comum do CS2 instalado pela Steam nao e suficiente.");
+    Console.WriteLine("Esta versao nao instala nem substitui a IA dos bots em partidas offline locais.");
+    Pause();
+    return 1;
+}
 
 var assembly = Assembly.GetExecutingAssembly();
 const string resourcePrefix = "NT.AI.Setup.PluginFiles/";
@@ -22,21 +60,9 @@ if (resources.Length == 0)
     return 1;
 }
 
-Console.WriteLine("Informe a pasta de plugins do CounterStrikeSharp.");
-Console.WriteLine(@"Exemplo: D:\CS2Server\game\csgo\addons\counterstrikesharp\plugins");
-Console.Write("Pasta: ");
-var destinationRoot = Console.ReadLine()?.Trim().Trim('"');
-
-if (string.IsNullOrWhiteSpace(destinationRoot))
-{
-    Console.WriteLine("Nenhuma pasta informada. Instalacao cancelada.");
-    Pause();
-    return 1;
-}
-
 try
 {
-    var destination = Path.Combine(destinationRoot, "NT-AI-BOT");
+    var destination = Path.Combine(pluginsPath, "NT-AI-BOT");
     Directory.CreateDirectory(destination);
 
     foreach (var resourceName in resources)
@@ -44,9 +70,11 @@ try
         var relativePath = resourceName[resourcePrefix.Length..]
             .Replace('/', Path.DirectorySeparatorChar)
             .Replace('\\', Path.DirectorySeparatorChar);
-        var target = Path.Combine(destination, relativePath);
-        Directory.CreateDirectory(Path.GetDirectoryName(target)!);
+        var target = Path.GetFullPath(Path.Combine(destination, relativePath));
+        if (!target.StartsWith(destination + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
+            throw new InvalidOperationException("Caminho de arquivo invalido no pacote.");
 
+        Directory.CreateDirectory(Path.GetDirectoryName(target)!);
         using var input = assembly.GetManifestResourceStream(resourceName)
             ?? throw new InvalidOperationException($"Recurso nao encontrado: {resourceName}");
         using var output = File.Create(target);
@@ -54,11 +82,10 @@ try
     }
 
     Console.WriteLine();
-    Console.WriteLine("Plugin instalado em:");
+    Console.WriteLine("Plugin copiado para:");
     Console.WriteLine(destination);
-    Console.WriteLine();
     Console.WriteLine("Reinicie o servidor para testar o carregamento.");
-    Console.WriteLine("Versao experimental: este plugin ainda nao controla nem substitui os bots nativos.");
+    Console.WriteLine("ATENCAO: o plugin atual ainda nao substitui nem controla a IA nativa dos bots.");
     Pause();
     return 0;
 }
