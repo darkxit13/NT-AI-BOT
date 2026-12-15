@@ -17,6 +17,23 @@ sealed class SkinOverlay : Form
     private readonly Label status = new();
     private readonly Label selected = new();
     private readonly FlowLayoutPanel catalog = new();
+    private readonly Form indicator = new() {
+        FormBorderStyle = FormBorderStyle.None,
+        StartPosition = FormStartPosition.Manual,
+        Location = new Point(18, 18),
+        Size = new Size(250, 34),
+        BackColor = Color.FromArgb(20, 110, 55),
+        TopMost = true,
+        ShowInTaskbar = false
+    };
+    private readonly Label indicatorText = new() {
+        Text = "● NT SKIN SYSTEM ATIVO",
+        ForeColor = Color.White,
+        Font = new Font("Segoe UI", 9, FontStyle.Bold),
+        AutoSize = false,
+        TextAlign = ContentAlignment.MiddleCenter,
+        Dock = DockStyle.Fill
+    };
     private readonly string settingsPath = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
         "NT-AI-BOT", "skin-selection.json");
@@ -79,6 +96,7 @@ sealed class SkinOverlay : Form
         close.Click += (_, _) => Hide();
         Controls.Add(close);
 
+        indicator.Controls.Add(indicatorText);
         LoadSelection();
         Shown += (_, _) => {
             if (!RegisterHotKey(Handle, HotkeyId, ModNoRepeat, VkDelete))
@@ -88,7 +106,7 @@ sealed class SkinOverlay : Form
             CheckGame();
             Hide();
         };
-        FormClosed += (_, _) => { poll.Stop(); UnregisterHotKey(Handle, HotkeyId); };
+        FormClosed += (_, _) => { poll.Stop(); UnregisterHotKey(Handle, HotkeyId); indicator.Close(); };
     }
 
     private void AddCategory(string name)
@@ -115,6 +133,11 @@ sealed class SkinOverlay : Form
         gameDetected = Process.GetProcessesByName("cs2").Length > 0;
         status.Text = gameDetected ? "● CS2 DETECTADO — NT SKIN SYSTEM ATIVO" : "○ AGUARDANDO O CS2";
         status.ForeColor = gameDetected ? Color.LightGreen : Color.Goldenrod;
+        if (gameDetected) {
+            if (!indicator.Visible) indicator.Show();
+        } else if (indicator.Visible) {
+            indicator.Hide();
+        }
     }
 
     protected override void WndProc(ref Message m)
