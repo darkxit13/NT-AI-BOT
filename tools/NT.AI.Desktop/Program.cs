@@ -126,7 +126,7 @@ sealed class NtMainForm : Form
             using var response = await Http.GetAsync(CatalogUrl);
             response.EnsureSuccessStatusCode();
             await using var stream = await response.Content.ReadAsStreamAsync();
-            var data = await JsonSerializer.DeserializeAsync<CatalogData>(stream);
+            var data = await JsonSerializer.DeserializeAsync<CatalogData>(stream, new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
             if (data?.Skins is { Count: > 0 }) {
                 skins = data.Skins;
                 catalogStatus.Text = $"Catálogo atualizado pelo GitHub • {skins.Count} itens.";
