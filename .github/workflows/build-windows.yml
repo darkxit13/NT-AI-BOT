@@ -39,7 +39,10 @@ jobs:
             gh release create latest --repo "$env:GH_REPO" --title "NT AI BOT - Versao mais recente" --notes "Aplicativo auxiliar Windows: painel maximizado, deteccao basica do CS2 e atalho DEL para ocultar/reabrir. Os modulos de IA sao experimentais; a integracao com os bots no Treinamento offline da Steam ainda nao esta implementada." --target "$env:GITHUB_SHA"
             if ($LASTEXITCODE -ne 0) { throw "Nao foi possivel criar a Release." }
           }
-          gh release upload latest artifacts/desktop/NT-AI-BOT.exe --repo "$env:GH_REPO" --clobber
+
+          # Remove somente o executavel anterior para evitar conflito no upload.
+          gh release delete-asset latest NT-AI-BOT.exe --repo "$env:GH_REPO" --yes 2>$null
+          gh release upload latest artifacts/desktop/NT-AI-BOT.exe --repo "$env:GH_REPO"
           if ($LASTEXITCODE -ne 0) { throw "Nao foi possivel enviar o NT-AI-BOT.exe." }
 
       - name: Upload unified desktop executable
