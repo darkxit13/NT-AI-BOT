@@ -1,24 +1,24 @@
 # NT AI BOT
 
-Projeto experimental para Counter-Strike 2, com central Windows unificada.
+Projeto experimental para desenvolver uma inteligência artificial própria para Counter-Strike 2.
 
-## Central NT AI BOT
-O aplicativo principal está em `tools/NT.AI.Desktop` e reúne:
-- Catálogo de referência de skins mantido no GitHub em `data/skins/catalog.json`.
-- Atualização do catálogo pela internet e catálogo local de reserva.
-- Pesquisa e filtros para armas, facas, luvas e agentes.
-- Favoritos e seleção preferida salvos no PC.
-- Backup ZIP e restauração das preferências.
-- Detecção do processo do CS2 e atalho DEL para abrir/fechar a central.
-- Interface Windows maximizada.
+## Aplicativo Windows
+O aplicativo em `tools/NT.AI.Desktop` é o painel principal do projeto:
+- Interface maximizada em português.
+- Detecção básica do processo `cs2.exe`.
+- Atalho DEL para mostrar ou ocultar o painel.
+- Resumo dos módulos experimentais de IA.
 
-**Importante:** o catálogo e a seleção são recursos do aplicativo. Eles ainda não aplicam skins ao modelo da arma dentro da partida offline do CS2, não concedem itens ao inventário Steam e não modificam arquivos/memória do jogo.
+## Núcleo experimental
+O código em `src/NT.AI.Core` contém protótipos de:
+- Dificuldade adaptativa.
+- Memória individual.
+- Observações e histórico de decisões.
+- Comunicação de equipe.
+- Conhecimento de mapas e utilitários.
 
-## Catálogo GitHub
-Edite `data/skins/catalog.json` para adicionar ou atualizar entradas. Campos: `id`, `name`, `category`, `weapon`, `finish`, `rarity`. Categorias: `Armas`, `Facas`, `Luvas`, `Agentes`.
-
-## NT AI experimental
-O núcleo C# mantém protótipos de dificuldade adaptativa, memória e decisões abstratas. A integração CounterStrikeSharp é inicial e não substitui a IA nativa dos bots. O modo Jogar → Treinamento da instalação comum da Steam ainda não tem integração de controle de bots validada.
+## Compatibilidade
+O projeto ainda não substitui a IA nativa dos bots no modo Jogar → Treinamento da instalação padrão da Steam. A integração existente com CounterStrikeSharp é voltada a servidores compatíveis e não deve ser confundida com o Treinamento offline local.
 
 ## Build Windows
 Com .NET 8 SDK:
@@ -28,7 +28,4 @@ dotnet test NT-AI-BOT.sln -c Release
 dotnet publish tools/NT.AI.Desktop/NT.AI.Desktop.csproj -c Release -r win-x64 --self-contained true
 ```
 
-O workflow do GitHub Actions compila e publica `NT-AI-BOT.exe` na Release `latest`.
-
-## Limites técnicos
-Não usar injeção, alteração de memória, substituição de arquivos protegidos ou contorno de Trusted Mode/antitrapaça. Não declarar substituição total da IA nativa ou aplicação in-game de skins até existir integração suportada e teste reproduzível.
+Não há módulo de skins neste aplicativo. O painel não altera arquivos, memória ou inventário do CS2.
