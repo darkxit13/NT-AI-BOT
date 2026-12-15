@@ -33,17 +33,17 @@ sealed class InstallerForm : Form
     public InstallerForm()
     {
         Text = "NT AI BOT | Setup";
-        ClientSize = new Size(960, 680);
-        MinimumSize = new Size(960, 680);
-        MaximumSize = new Size(960, 680);
         StartPosition = FormStartPosition.CenterScreen;
-        FormBorderStyle = FormBorderStyle.FixedSingle;
-        MaximizeBox = false;
+        FormBorderStyle = FormBorderStyle.Sizable;
+        MinimumSize = new Size(900, 650);
+        MaximizeBox = true;
+        WindowState = FormWindowState.Maximized;
+        AutoScaleMode = AutoScaleMode.Dpi;
         BackColor = BackgroundColor;
         ForeColor = Color.White;
         Font = new Font("Segoe UI", 9.5f);
 
-        var root = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 4, Padding = new Padding(32), BackColor = BackgroundColor };
+        var root = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 4, Padding = new Padding(24), BackColor = BackgroundColor };
         root.RowStyles.Add(new RowStyle(SizeType.Absolute, 132));
         root.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
         root.RowStyles.Add(new RowStyle(SizeType.Absolute, 88));
@@ -56,21 +56,26 @@ sealed class InstallerForm : Form
 
         var panel = new Panel { Dock = DockStyle.Fill, BackColor = PanelColor, Padding = new Padding(20) };
         panel.Controls.Add(new Label { Text = "INSTALAÇÃO AUTOMÁTICA DE DEPENDÊNCIAS", Font = new Font("Segoe UI", 11, FontStyle.Bold), ForeColor = Color.White, AutoSize = true, Location = new Point(20, 18) });
-        panel.Controls.Add(new Label
+        var description = new Label
         {
             Text = "O instalador baixa as versões oficiais para Windows de Metamod:Source e CounterStrikeSharp (com runtime), configura o servidor e copia o plugin NT AI BOT.",
-            ForeColor = Color.Silver, AutoSize = false, Size = new Size(820, 58), Location = new Point(20, 52)
-        });
-        panel.Controls.Add(new Label
+            ForeColor = Color.Silver, AutoSize = false, Size = new Size(820, 58), Location = new Point(20, 52),
+            Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right
+        };
+        panel.Controls.Add(description);
+        var warning = new Label
         {
             Text = "IMPORTANTE: requer um servidor dedicado CS2 já instalado e fechado durante a instalação. Não funciona na instalação comum da Steam em partidas offline e não substitui a IA nativa dos bots.",
             ForeColor = Color.FromArgb(255, 190, 95), BackColor = Color.FromArgb(48, 35, 22),
-            AutoSize = false, Size = new Size(820, 76), Location = new Point(20, 122), Padding = new Padding(10)
-        });
+            AutoSize = false, Size = new Size(820, 76), Location = new Point(20, 122), Padding = new Padding(10),
+            Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right
+        };
+        panel.Controls.Add(warning);
         panel.Controls.Add(new Label { Text = "PASTA RAIZ DO SERVIDOR (deve conter game\\csgo\\gameinfo.gi)", Font = new Font("Segoe UI", 8.5f, FontStyle.Bold), ForeColor = Color.Gainsboro, AutoSize = true, Location = new Point(20, 220) });
         pathBox.Location = new Point(20, 248);
         pathBox.Size = new Size(650, 40);
-        var browse = new Button { Text = "PROCURAR", Location = new Point(690, 246), Size = new Size(150, 42), BackColor = Color.FromArgb(48, 48, 56), ForeColor = Color.White, FlatStyle = FlatStyle.Flat };
+        pathBox.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        var browse = new Button { Text = "PROCURAR", Location = new Point(690, 246), Size = new Size(150, 42), BackColor = Color.FromArgb(48, 48, 56), ForeColor = Color.White, FlatStyle = FlatStyle.Flat, Anchor = AnchorStyles.Top | AnchorStyles.Right };
         browse.Click += (_, _) =>
         {
             using var dialog = new FolderBrowserDialog { Description = "Selecione a pasta raiz do servidor dedicado CS2" };
@@ -83,13 +88,20 @@ sealed class InstallerForm : Form
         };
         panel.Controls.Add(pathBox);
         panel.Controls.Add(browse);
+        panel.Resize += (_, _) =>
+        {
+            description.Width = Math.Max(300, panel.ClientSize.Width - 40);
+            warning.Width = Math.Max(300, panel.ClientSize.Width - 40);
+            browse.Left = panel.ClientSize.Width - browse.Width - 20;
+            pathBox.Width = Math.Max(250, browse.Left - pathBox.Left - 20);
+        };
 
         var actions = new Panel { Dock = DockStyle.Fill, BackColor = BackgroundColor };
         installButton.Location = new Point(0, 15);
         installButton.Height = 48;
         installButton.FlatAppearance.BorderSize = 0;
         installButton.Click += async (_, _) => await InstallAsync();
-        var close = new Button { Text = "FECHAR", Location = new Point(710, 15), Size = new Size(130, 48), BackColor = Color.FromArgb(38, 38, 45), ForeColor = Color.White, FlatStyle = FlatStyle.Flat };
+        var close = new Button { Text = "FECHAR", Location = new Point(710, 15), Size = new Size(130, 48), BackColor = Color.FromArgb(38, 38, 45), ForeColor = Color.White, FlatStyle = FlatStyle.Flat, Anchor = AnchorStyles.Top | AnchorStyles.Right };
         close.Click += (_, _) => Close();
         actions.Controls.Add(installButton);
         actions.Controls.Add(close);
