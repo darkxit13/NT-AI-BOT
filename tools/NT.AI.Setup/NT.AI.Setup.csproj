@@ -1,14 +1,16 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <OutputType>Exe</OutputType>
-    <TargetFramework>net8.0</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <SelfContained>true</SelfContained>
     <PublishSingleFile>true</PublishSingleFile>
+    <AssemblyName>NT-AI-BOT</AssemblyName>
   </PropertyGroup>
-
   <ItemGroup>
     <EmbeddedResource Include="../../artifacts/package/plugin/**/*">
       <LogicalName>NT.AI.Setup.PluginFiles/%(RecursiveDir)%(Filename)%(Extension)</LogicalName>
