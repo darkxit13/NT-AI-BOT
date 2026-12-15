@@ -137,7 +137,7 @@ sealed class InstallerForm : Form
             var copied = 0;
             foreach (var name in resources)
             {
-                var relative = name[prefix.Length..].Replace('/', Path.DirectorySeparatorChar).Replace('\\\\', Path.DirectorySeparatorChar);
+                var relative = name[prefix.Length..].Replace('/', Path.DirectorySeparatorChar).Replace('\\', Path.DirectorySeparatorChar);
                 var target = Path.GetFullPath(Path.Combine(destination, relative));
                 if (!target.StartsWith(destination + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
                     throw new InvalidOperationException("Caminho inválido no pacote.");
