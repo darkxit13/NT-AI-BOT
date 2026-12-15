@@ -36,7 +36,7 @@ jobs:
         run: |
           gh release view latest --repo "$env:GH_REPO" 2>$null
           if ($LASTEXITCODE -ne 0) {
-            gh release create latest --repo "$env:GH_REPO" --title "NT AI BOT - Versao mais recente" --notes "Central Windows unificada: catálogo de skins do GitHub, filtros, favoritos e backup de preferências. A aplicação de skins dentro do CS2 não está implementada." --target "$env:GITHUB_SHA"
+            gh release create latest --repo "$env:GH_REPO" --title "NT AI BOT - Versao mais recente" --notes "Aplicativo auxiliar Windows: painel maximizado, deteccao basica do CS2 e atalho DEL para ocultar/reabrir. Os modulos de IA sao experimentais; a integracao com os bots no Treinamento offline da Steam ainda nao esta implementada." --target "$env:GITHUB_SHA"
             if ($LASTEXITCODE -ne 0) { throw "Nao foi possivel criar a Release." }
           }
           gh release upload latest artifacts/desktop/NT-AI-BOT.exe --repo "$env:GH_REPO" --clobber
