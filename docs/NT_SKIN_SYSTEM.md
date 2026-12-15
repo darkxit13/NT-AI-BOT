@@ -1,23 +1,28 @@
-# NT SKIN SYSTEM — estado inicial
+# NT Skin Catalog — integrado à NT AI BOT
 
-## Objetivo
-Aplicativo auxiliar Windows que detecta o processo `cs2.exe`, exibe um indicador de estado e abre/fecha um painel demonstrativo pela tecla DEL.
+## O que o aplicativo reúne
+- Catálogo local de referência incluído no executável.
+- Atualização do catálogo público pelo arquivo `data/skins/catalog.json` deste repositório GitHub.
+- Pesquisa por nome, arma e acabamento.
+- Filtros: armas, facas, luvas e agentes.
+- Favoritos e seleção preferida persistidos localmente.
+- Backup ZIP e restauração das preferências do catálogo.
+- Detecção do processo `cs2.exe` e atalho global DEL para ocultar/mostrar a central.
+- Interface Windows maximizada.
 
-## Implementado nesta etapa
-- Detecção do processo do CS2.
-- Atalho global DEL para abrir/fechar o painel quando o jogo está detectado.
-- Catálogo demonstrativo de itens.
-- Salvamento local da seleção em `%LOCALAPPDATA%\NT-AI-BOT\skin-selection.json`.
-- Interface externa: não injeta código, não lê/escreve memória do jogo e não modifica arquivos do CS2.
+## Dados e repositório de skins
+O catálogo editável está em `data/skins/catalog.json`. Para adicionar uma entrada, mantenha os campos `id`, `name`, `category`, `weapon`, `finish` e `rarity`. Categorias aceitas: `Armas`, `Facas`, `Luvas`, `Agentes`.
 
-## Limitações
-- A seleção salva é apenas uma preferência local e visual.
-- Este protótipo não aplica skins dentro da partida.
-- A janela sobre o jogo depende do modo de exibição e das configurações do Windows; pode não aparecer sobre tela cheia exclusiva.
-- A aplicação real de cosméticos precisa de uma integração suportada pelo CS2/servidor e validação de compatibilidade. Não prometer funcionamento em partidas offline da Steam.
-- O CounterStrikeSharp continua sendo uma tecnologia de servidor dedicado, não um plugin para a instalação local normal do CS2.
+## Onde ficam as preferências
+`%LOCALAPPDATA%\NT-AI-BOT\skin-settings.json`
 
-## Compilação
+Backups:
+`%LOCALAPPDATA%\NT-AI-BOT\SkinBackups`
+
+## Limite técnico importante
+Este módulo organiza e salva preferências visuais. Ele não injeta código, não lê/escreve memória do CS2, não substitui arquivos do jogo e não concede itens ao inventário Steam. A seleção ainda não aparece no modelo da arma dentro da partida. A aplicação in-game exige uma interface oficialmente suportada e validação independente; não se deve contornar Trusted Mode ou mecanismos antitrapaça.
+
+## Build
 ```powershell
-dotnet publish tools/NT.Skin.System/NT.Skin.System.csproj -c Release -r win-x64 --self-contained true
+dotnet publish tools/NT.AI.Desktop/NT.AI.Desktop.csproj -c Release -r win-x64 --self-contained true
 ```
