@@ -43,6 +43,9 @@ O plugin CounterStrikeSharp atual apenas confirma seu carregamento. Ele ainda n�
 
 ## Requisitos e limitações
 
+- O instalador atual destina-se somente a um servidor CS2 dedicado com Metamod:Source e CounterStrikeSharp já instalados. Ele valida as pastas antes de copiar arquivos e não cria uma instalação de servidor falsa.
+- A instalação comum do CS2 pela Steam, usada para partidas offline locais, não aceita este plugin de servidor diretamente. Portanto, este EXE ainda não instala NT AI BOT nessa modalidade.
+
 - .NET 8 SDK para compilar o núcleo e executar os testes.
 - Servidor CS2 de teste e ambiente compatível para validar integração.
 - A documentação do CounterStrikeSharp confirma eventos, listeners, timers e acesso a propriedades de entidades, mas isso não comprova por si só a substituição integral da IA nativa.
