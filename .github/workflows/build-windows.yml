@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -26,7 +26,21 @@ jobs:
       - name: Publish standalone EXE with embedded plugin
         run: dotnet publish tools/NT.AI.Setup/NT.AI.Setup.csproj --configuration Release --runtime win-x64 --self-contained true --output artifacts/setup
 
-      - name: Upload only the EXE
+      - name: Create or update GitHub Release with the EXE
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release view latest --repo "$env:GH_REPO" 2>$null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create latest --repo "$env:GH_REPO" --title "NT AI BOT - Versao mais recente" --notes "Instalador Windows do NT AI BOT. O plugin CounterStrikeSharp esta incorporado no EXE. Versao experimental." --target "$env:GITHUB_SHA"
+            if ($LASTEXITCODE -ne 0) { throw "Nao foi possivel criar a Release." }
+          }
+          gh release upload latest artifacts/setup/NT.AI.Setup.exe --repo "$env:GH_REPO" --clobber
+          if ($LASTEXITCODE -ne 0) { throw "Nao foi possivel enviar o EXE para a Release." }
+
+      - name: Upload only the EXE as workflow artifact
         uses: actions/upload-artifact@v6
         with:
           name: NT-AI-BOT-Setup-EXE
