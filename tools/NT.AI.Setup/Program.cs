@@ -19,9 +19,9 @@ sealed class InstallerForm : Form
     public InstallerForm()
     {
         Text = "NT AI BOT | Setup";
-        ClientSize = new Size(760, 510);
-        MinimumSize = new Size(760, 510);
-        MaximumSize = new Size(760, 510);
+        ClientSize = new Size(960, 680);
+        MinimumSize = new Size(960, 680);
+        MaximumSize = new Size(960, 680);
         StartPosition = FormStartPosition.CenterScreen;
         FormBorderStyle = FormBorderStyle.FixedSingle;
         MaximizeBox = false;
@@ -29,10 +29,10 @@ sealed class InstallerForm : Form
         ForeColor = Color.White;
         Font = new Font("Segoe UI", 9.5f);
 
-        var root = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 4, Padding = new Padding(24), BackColor = BackgroundColor };
-        root.RowStyles.Add(new RowStyle(SizeType.Absolute, 112));
+        var root = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 4, Padding = new Padding(32), BackColor = BackgroundColor };
+        root.RowStyles.Add(new RowStyle(SizeType.Absolute, 132));
         root.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
-        root.RowStyles.Add(new RowStyle(SizeType.Absolute, 78));
+        root.RowStyles.Add(new RowStyle(SizeType.Absolute, 88));
         root.RowStyles.Add(new RowStyle(SizeType.Absolute, 34));
 
         var header = new Panel { Dock = DockStyle.Fill, BackColor = BackgroundColor };
@@ -48,18 +48,18 @@ sealed class InstallerForm : Form
         var description = new Label
         {
             Text = "Selecione a pasta raiz de um servidor dedicado do Counter-Strike 2. O instalador verifica os componentes necessários antes de copiar o plugin.",
-            ForeColor = Color.Silver, AutoSize = false, Size = new Size(650, 48), Location = new Point(20, 52)
+            ForeColor = Color.Silver, AutoSize = false, Size = new Size(820, 58), Location = new Point(20, 52)
         };
         var warning = new Label
         {
             Text = "ATENÇÃO  Esta versão exige Metamod:Source e CounterStrikeSharp. Não funciona na instalação comum da Steam em partidas offline e ainda não substitui a IA nativa dos bots.",
             ForeColor = Color.FromArgb(255, 190, 95), BackColor = Color.FromArgb(48, 35, 22),
-            AutoSize = false, Size = new Size(650, 64), Location = new Point(20, 111), Padding = new Padding(10)
+            AutoSize = false, Size = new Size(820, 76), Location = new Point(20, 122), Padding = new Padding(10)
         };
-        var folderLabel = new Label { Text = "PASTA DO SERVIDOR", Font = new Font("Segoe UI", 8.5f, FontStyle.Bold), ForeColor = Color.Gainsboro, AutoSize = true, Location = new Point(20, 194) };
-        pathBox.Location = new Point(20, 220);
-        pathBox.Size = new Size(500, 32);
-        var browse = new Button { Text = "PROCURAR", Location = new Point(530, 218), Size = new Size(140, 36), BackColor = Color.FromArgb(48, 48, 56), ForeColor = Color.White, FlatStyle = FlatStyle.Flat };
+        var folderLabel = new Label { Text = "PASTA DO SERVIDOR", Font = new Font("Segoe UI", 8.5f, FontStyle.Bold), ForeColor = Color.Gainsboro, AutoSize = true, Location = new Point(20, 220) };
+        pathBox.Location = new Point(20, 248);
+        pathBox.Size = new Size(650, 40);
+        var browse = new Button { Text = "PROCURAR", Location = new Point(690, 246), Size = new Size(150, 42), BackColor = Color.FromArgb(48, 48, 56), ForeColor = Color.White, FlatStyle = FlatStyle.Flat };
         browse.FlatAppearance.BorderColor = Color.FromArgb(75, 75, 85);
         browse.Click += (_, _) =>
         {
@@ -83,7 +83,7 @@ sealed class InstallerForm : Form
         installButton.Height = 44;
         installButton.FlatAppearance.BorderSize = 0;
         installButton.Click += (_, _) => Install();
-        var close = new Button { Text = "FECHAR", Location = new Point(570, 15), Size = new Size(100, 44), BackColor = Color.FromArgb(38, 38, 45), ForeColor = Color.White, FlatStyle = FlatStyle.Flat };
+        var close = new Button { Text = "FECHAR", Location = new Point(710, 15), Size = new Size(130, 48), BackColor = Color.FromArgb(38, 38, 45), ForeColor = Color.White, FlatStyle = FlatStyle.Flat };
         close.FlatAppearance.BorderSize = 0;
         close.Click += (_, _) => Close();
         actions.Controls.Add(installButton);
