@@ -2,47 +2,54 @@
 
 Inteligência artificial experimental para bots em partidas offline de Counter-Strike 2.
 
-## Objetivo
+## Objetivo principal
 
-Desenvolver bots com comportamento contextualizado, trabalho em equipe, conhecimento de mapas, memória e dificuldade adaptativa.
+O objetivo final do NT AI BOT é substituir integralmente a lógica de decisão da IA nativa dos bots por uma inteligência própria, independente e adaptativa.
+
+A IA deverá manter memória individual, interpretar observações legítimas do jogo, considerar o desempenho da partida e adaptar gradualmente o nível de desafio. A arquitetura também prevê comunicação de equipe baseada em mensagens e marcações que o adaptador realmente consiga observar.
+
+**Isso é uma meta de desenvolvimento, não uma capacidade já implementada.** O projeto atual ainda não substitui a IA nativa nem controla integralmente os bots.
 
 ## Estado atual
 
-**Versão:** 0.7 — núcleo de IA, comunicação da equipe e projeto inicial de plugin.
+**Versão:** 0.7 — núcleo experimental e integração inicial.
 
-O repositório contém uma biblioteca C# independente do jogo com protótipos de decisão, dificuldade adaptativa, desempenho, memória, histórico de decisões, coordenação de equipe, papéis táticos e conhecimento abstrato de mapas. Também há um projeto inicial de testes automatizados e um contrato para receber observações do servidor.
+O repositório contém uma biblioteca C# independente do jogo com protótipos de decisão, dificuldade adaptativa, métricas de desempenho, memória, histórico de decisões, coordenação, papéis e conhecimento abstrato de mapas. Também há testes iniciais e um contrato para receber observações do servidor.
 
-**Ainda não é um bot funcional dentro do CS2.** O código ainda precisa ser compilado, testado e conectado a uma integração compatível com o servidor do jogo.
+O plugin CounterStrikeSharp atual apenas confirma seu carregamento. Ele ainda não assume o controle dos bots.
 
 ## Módulos atuais
 
-- AdaptiveDifficulty.cs: ajuste gradual de dificuldade a partir de métricas observadas.
-- DecisionEngine.cs: decisões básicas a partir do estado da partida.
+- AdaptiveDifficulty.cs: ajuste gradual do desafio a partir de métricas observadas.
+- DecisionEngine.cs: decisões abstratas a partir do estado recebido.
 - PlayerPerformance.cs: métricas de desempenho.
 - BotMemory.cs e MemoryAdvisor.cs: memória limitada e consulta de experiências.
 - DecisionHistory.cs: histórico limitado e explicável de decisões.
-- TeamTactics.cs: seleção de planos coletivos.
+- TeamTactics.cs: coordenação abstrata entre agentes.
 - BotRole.cs: perfis de comportamento.
-- MapKnowledge.cs: regiões e conexões nomeadas de mapas.
-- GameObservation.cs: contrato de observação para o futuro adaptador.
-- TeamCommunication.cs: registra mensagens de chat e eventos de marcação recebidos, filtrando para manter apenas eventos da equipe configurada.
-- src/NT.AI.Plugin: projeto inicial de plugin CounterStrikeSharp (.dll), atualmente apenas registra o carregamento.
-- tests/NT.AI.Core.Tests: primeiros testes unitários.
+- MapKnowledge.cs: regiões e conexões abstratas de mapas.
+- GameObservation.cs: contrato de observações para o adaptador futuro.
+- TeamCommunication.cs: registra mensagens e marcações recebidas, filtrando eventos da equipe configurada.
+- src/NT.AI.Plugin: plugin inicial CounterStrikeSharp que registra o carregamento.
+- tests/NT.AI.Core.Tests: testes unitários iniciais.
 
-## Arquitetura e documentação
+## Arquitetura pretendida
 
-- src/NT.AI.Core: lógica independente do jogo.
-- docs/ARCHITECTURE.md: visão geral da arquitetura.
-- docs/MOBILE_DEVELOPMENT.md: desenvolvimento pelo celular.
-- docs/TEST_PLAN.md: plano de validação.
-- docs/CS2_INTEGRATION_RESEARCH.md: pesquisa inicial sobre integração e limitações.
-- docs/PLUGIN_BUILD.md: compilação, instalação de teste e limitações do plugin.
+1. **Observação:** adaptador recebe somente eventos e informações que a API realmente disponibiliza.
+2. **Validação:** dados incompletos ou não confiáveis são descartados.
+3. **Cérebro NT AI:** memória, avaliação de contexto e dificuldade adaptativa funcionam fora da IA nativa.
+4. **Integração de controle:** camada separada que só poderá ser implementada após confirmar uma interface suportada para assumir o controle dos bots.
+5. **Avaliação:** resultados são medidos e usados para ajustar o desafio de forma gradual.
 
-## Requisitos
+## Requisitos e limitações
 
 - .NET 8 SDK para compilar o núcleo e executar os testes.
+- Servidor CS2 de teste e ambiente compatível para validar integração.
+- A documentação do CounterStrikeSharp confirma eventos, listeners, timers e acesso a propriedades de entidades, mas isso não comprova por si só a substituição integral da IA nativa.
+- Não declarar substituição total concluída até que um teste no jogo demonstre que os bots estão sob controle exclusivo do NT AI.
+- Não usar dados ocultos que os bots não poderiam observar legitimamente.
 
-## Compilar e testar (quando estiver no PC)
+## Compilar e testar
 
 ```bash
 dotnet build
@@ -51,17 +58,17 @@ dotnet test
 
 ## Roadmap
 
-1. Integrar a captura de mensagens e marcações da equipe ao adaptador do servidor.
-2. Revisar e validar os modelos atuais.
-3. Executar os testes automatizados e corrigir falhas.
-4. Fazer uma prova técnica do adaptador no servidor local.
-5. Confirmar quais informações e ações são realmente suportadas pela API.
-6. Validar o comportamento em partidas offline.
+1. Validar o núcleo e os testes automatizados.
+2. Confirmar a captura de eventos e observações permitidas pelo adaptador.
+3. Definir uma interface independente para o cérebro NT AI.
+4. Investigar e validar, em servidor offline, se existe uma interface suportada que permita assumir integralmente o controle dos bots.
+5. Implementar a integração somente após essa prova técnica.
+6. Testar estabilidade, desempenho e adaptação em partidas offline.
 
 ## Desenvolvimento pelo celular
 
-É possível criar código, documentação e dados pelo GitHub no celular. Compilação, testes de integração e partidas de validação exigem um PC com o ambiente de desenvolvimento e CS2.
+É possível editar código e documentação pelo GitHub no celular. Compilação, testes de integração e validação no jogo exigem um PC com o ambiente de desenvolvimento e CS2.
 
-## Aviso
+## Aviso de estado
 
-Nenhum módulo deve ser considerado validado apenas por ter sido escrito. A biblioteca de inteligência, por si só, não controla bots do CS2 até que exista uma integração funcional e testada com o jogo.
+Nenhum módulo deve ser considerado validado apenas por ter sido escrito. A substituição total da IA nativa é o objetivo do projeto e ainda não foi demonstrada no jogo.
