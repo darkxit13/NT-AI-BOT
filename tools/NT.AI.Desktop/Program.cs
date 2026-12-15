@@ -241,7 +241,7 @@ sealed class NtMainForm : Form
         base.WndProc(ref m);
     }
 
-    private sealed class CatalogData { public int SchemaVersion { get; set; } public string? CatalogName { get; set; } public List<SkinItem>? Skins { get; set; } }
-    private sealed class SkinItem { public string Id { get; set; } = ""; public string Name { get; set; } = ""; public string Category { get; set; } = ""; public string Weapon { get; set; } = ""; public string Finish { get; set; } = ""; public string Rarity { get; set; } = ""; }
-    private sealed record SettingsData(string? SelectedId, List<string> Favorites);
+    private sealed class CatalogData { public CatalogData() { } public int SchemaVersion { get; set; } public string? CatalogName { get; set; } public List<SkinItem>? Skins { get; set; } }
+    private sealed class SkinItem { public SkinItem() { } public string Id { get; set; } = ""; public string Name { get; set; } = ""; public string Category { get; set; } = ""; public string Weapon { get; set; } = ""; public string Finish { get; set; } = ""; public string Rarity { get; set; } = ""; }
+    private sealed class SettingsData { public SettingsData() { } public SettingsData(string? selectedId, List<string> favorites) { SelectedId = selectedId; Favorites = favorites; } public string? SelectedId { get; set; } public List<string> Favorites { get; set; } = new(); }
 }
