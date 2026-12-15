@@ -22,8 +22,8 @@ jobs:
 
       - name: Build and test core
         run: |
-          dotnet build NT.AI.BOT.sln --configuration Release
-          dotnet test NT.AI.BOT.sln --configuration Release
+          dotnet build NT-AI-BOT.sln --configuration Release
+          dotnet test NT-AI-BOT.sln --configuration Release
 
       - name: Publish unified NT AI BOT desktop
         run: dotnet publish tools/NT.AI.Desktop/NT.AI.Desktop.csproj --configuration Release --runtime win-x64 --self-contained true --output artifacts/desktop
