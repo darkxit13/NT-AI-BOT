@@ -11,7 +11,4 @@
     <PublishSingleFile>true</PublishSingleFile>
     <AssemblyName>NT-AI-BOT</AssemblyName>
   </PropertyGroup>
-  <ItemGroup>
-    <EmbeddedResource Include="../../data/skins/catalog.json" LogicalName="NT.AI.Desktop.catalog.json" />
-  </ItemGroup>
 </Project>
