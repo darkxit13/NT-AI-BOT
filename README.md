@@ -23,8 +23,8 @@ O núcleo C# mantém protótipos de dificuldade adaptativa, memória e decisões
 ## Build Windows
 Com .NET 8 SDK:
 ```powershell
-dotnet build NT.AI.BOT.sln -c Release
-dotnet test NT.AI.BOT.sln -c Release
+dotnet build NT-AI-BOT.sln -c Release
+dotnet test NT-AI-BOT.sln -c Release
 dotnet publish tools/NT.AI.Desktop/NT.AI.Desktop.csproj -c Release -r win-x64 --self-contained true
 ```
 
