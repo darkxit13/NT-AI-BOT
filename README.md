@@ -41,6 +41,10 @@ O plugin CounterStrikeSharp atual apenas confirma seu carregamento. Ele ainda n�
 4. **Integração de controle:** camada separada que só poderá ser implementada após confirmar uma interface suportada para assumir o controle dos bots.
 5. **Avaliação:** resultados são medidos e usados para ajustar o desafio de forma gradual.
 
+## Compatibilidade com Treinamento da Steam
+
+O modo desejado é **Jogar → Treinamento** na instalação comum do CS2 pela Steam. Essa compatibilidade ainda não está implementada nem validada. O CounterStrikeSharp é uma estrutura de plugins do lado do servidor e sua documentação oficial não comprova uma API suportada para substituir a IA nativa dos bots na partida local padrão. Consulte [docs/STEAM_TRAINING_MODE_LIMITS.md](docs/STEAM_TRAINING_MODE_LIMITS.md) antes de instalar.
+
 ## Requisitos e limitações
 
 - O instalador atual destina-se somente a um servidor CS2 dedicado com Metamod:Source e CounterStrikeSharp já instalados. Ele valida as pastas antes de copiar arquivos e não cria uma instalação de servidor falsa.
