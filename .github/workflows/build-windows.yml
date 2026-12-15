@@ -13,10 +13,10 @@ jobs:
     runs-on: windows-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Install .NET 8
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v5
         with:
           dotnet-version: 8.0.x
 
@@ -27,7 +27,7 @@ jobs:
         run: dotnet publish tools/NT.AI.Setup/NT.AI.Setup.csproj --configuration Release --runtime win-x64 --self-contained true --output artifacts/setup
 
       - name: Upload only the EXE
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: NT-AI-BOT-Setup-EXE
           path: artifacts/setup/NT.AI.Setup.exe
