@@ -26,6 +26,9 @@ jobs:
       - name: Publish standalone EXE with embedded plugin
         run: dotnet publish tools/NT.AI.Setup/NT.AI.Setup.csproj --configuration Release --runtime win-x64 --self-contained true --output artifacts/setup
 
+      - name: Publish NT Skin System overlay prototype
+        run: dotnet publish tools/NT.Skin.System/NT.Skin.System.csproj --configuration Release --runtime win-x64 --self-contained true --output artifacts/skin-system
+
       - name: Create or update GitHub Release with the EXE
         shell: pwsh
         env:
@@ -39,11 +42,15 @@ jobs:
           }
           gh release upload latest artifacts/setup/NT-AI-BOT.exe --repo "$env:GH_REPO" --clobber
           if ($LASTEXITCODE -ne 0) { throw "Nao foi possivel enviar o EXE para a Release." }
+          gh release upload latest artifacts/skin-system/NT-SKIN-SYSTEM.exe --repo "$env:GH_REPO" --clobber
+          if ($LASTEXITCODE -ne 0) { throw "Nao foi possivel enviar o NT SKIN SYSTEM para a Release." }
 
-      - name: Upload only the EXE as workflow artifact
+      - name: Upload setup and skin system executables
         uses: actions/upload-artifact@v6
         with:
-          name: NT-AI-BOT-Setup-EXE
-          path: artifacts/setup/NT-AI-BOT.exe
+          name: NT-AI-BOT-Windows
+          path: |
+            artifacts/setup/NT-AI-BOT.exe
+            artifacts/skin-system/NT-SKIN-SYSTEM.exe
           if-no-files-found: error
           retention-days: 14
