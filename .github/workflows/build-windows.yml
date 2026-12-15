@@ -1,4 +1,4 @@
-name: Build NT AI BOT EXE
+name: Build NT AI BOT Windows
 
 on:
   push:
@@ -20,19 +20,15 @@ jobs:
         with:
           dotnet-version: 8.0.x
 
-      - name: Publish CounterStrikeSharp plugin
-        run: dotnet publish src/NT.AI.Plugin/NT.AI.Plugin.csproj --configuration Release --output artifacts/package/plugin
+      - name: Build and test core
+        run: |
+          dotnet build NT.AI.BOT.sln --configuration Release
+          dotnet test NT.AI.BOT.sln --configuration Release
 
-      - name: Publish standalone EXE with embedded plugin
-        run: dotnet publish tools/NT.AI.Setup/NT.AI.Setup.csproj --configuration Release --runtime win-x64 --self-contained true --output artifacts/setup
+      - name: Publish unified NT AI BOT desktop
+        run: dotnet publish tools/NT.AI.Desktop/NT.AI.Desktop.csproj --configuration Release --runtime win-x64 --self-contained true --output artifacts/desktop
 
-      - name: Publish NT Skin System overlay prototype
-        run: dotnet publish tools/NT.Skin.System/NT.Skin.System.csproj --configuration Release --runtime win-x64 --self-contained true --output artifacts/skin-system
-
-      - name: Publish NT Steam Companion
-        run: dotnet publish tools/NT.Steam.Companion/NT.Steam.Companion.csproj --configuration Release --runtime win-x64 --self-contained true --output artifacts/steam-companion
-
-      - name: Create or update GitHub Release with the EXE
+      - name: Create or update GitHub Release
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
@@ -40,23 +36,16 @@ jobs:
         run: |
           gh release view latest --repo "$env:GH_REPO" 2>$null
           if ($LASTEXITCODE -ne 0) {
-            gh release create latest --repo "$env:GH_REPO" --title "NT AI BOT - Versao mais recente" --notes "Instalador Windows do NT AI BOT. O plugin CounterStrikeSharp esta incorporado no EXE. Versao experimental." --target "$env:GITHUB_SHA"
+            gh release create latest --repo "$env:GH_REPO" --title "NT AI BOT - Versao mais recente" --notes "Central Windows unificada: catálogo de skins do GitHub, filtros, favoritos e backup de preferências. A aplicação de skins dentro do CS2 não está implementada." --target "$env:GITHUB_SHA"
             if ($LASTEXITCODE -ne 0) { throw "Nao foi possivel criar a Release." }
           }
-          gh release upload latest artifacts/setup/NT-AI-BOT.exe --repo "$env:GH_REPO" --clobber
-          if ($LASTEXITCODE -ne 0) { throw "Nao foi possivel enviar o EXE para a Release." }
-          gh release upload latest artifacts/skin-system/NT-SKIN-SYSTEM.exe --repo "$env:GH_REPO" --clobber
-          if ($LASTEXITCODE -ne 0) { throw "Nao foi possivel enviar o NT SKIN SYSTEM para a Release." }
-          gh release upload latest artifacts/steam-companion/NT-STEAM-COMPANION.exe --repo "$env:GH_REPO" --clobber
-          if ($LASTEXITCODE -ne 0) { throw "Nao foi possivel enviar o NT STEAM COMPANION para a Release." }
+          gh release upload latest artifacts/desktop/NT-AI-BOT.exe --repo "$env:GH_REPO" --clobber
+          if ($LASTEXITCODE -ne 0) { throw "Nao foi possivel enviar o NT-AI-BOT.exe." }
 
-      - name: Upload setup and skin system executables
+      - name: Upload unified desktop executable
         uses: actions/upload-artifact@v6
         with:
           name: NT-AI-BOT-Windows
-          path: |
-            artifacts/setup/NT-AI-BOT.exe
-            artifacts/skin-system/NT-SKIN-SYSTEM.exe
-            artifacts/steam-companion/NT-STEAM-COMPANION.exe
+          path: artifacts/desktop/NT-AI-BOT.exe
           if-no-files-found: error
           retention-days: 14
