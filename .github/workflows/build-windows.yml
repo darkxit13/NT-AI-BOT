@@ -29,6 +29,9 @@ jobs:
       - name: Publish NT Skin System overlay prototype
         run: dotnet publish tools/NT.Skin.System/NT.Skin.System.csproj --configuration Release --runtime win-x64 --self-contained true --output artifacts/skin-system
 
+      - name: Publish NT Steam Companion
+        run: dotnet publish tools/NT.Steam.Companion/NT.Steam.Companion.csproj --configuration Release --runtime win-x64 --self-contained true --output artifacts/steam-companion
+
       - name: Create or update GitHub Release with the EXE
         shell: pwsh
         env:
@@ -44,6 +47,8 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "Nao foi possivel enviar o EXE para a Release." }
           gh release upload latest artifacts/skin-system/NT-SKIN-SYSTEM.exe --repo "$env:GH_REPO" --clobber
           if ($LASTEXITCODE -ne 0) { throw "Nao foi possivel enviar o NT SKIN SYSTEM para a Release." }
+          gh release upload latest artifacts/steam-companion/NT-STEAM-COMPANION.exe --repo "$env:GH_REPO" --clobber
+          if ($LASTEXITCODE -ne 0) { throw "Nao foi possivel enviar o NT STEAM COMPANION para a Release." }
 
       - name: Upload setup and skin system executables
         uses: actions/upload-artifact@v6
@@ -52,5 +57,6 @@ jobs:
           path: |
             artifacts/setup/NT-AI-BOT.exe
             artifacts/skin-system/NT-SKIN-SYSTEM.exe
+            artifacts/steam-companion/NT-STEAM-COMPANION.exe
           if-no-files-found: error
           retention-days: 14
