@@ -1,4 +1,4 @@
-name: Build NT AI BOT for Windows
+name: Build NT AI BOT EXE
 
 on:
   push:
@@ -23,21 +23,13 @@ jobs:
       - name: Publish CounterStrikeSharp plugin
         run: dotnet publish src/NT.AI.Plugin/NT.AI.Plugin.csproj --configuration Release --output artifacts/package/plugin
 
-      - name: Publish single-file setup executable
+      - name: Publish standalone EXE with embedded plugin
         run: dotnet publish tools/NT.AI.Setup/NT.AI.Setup.csproj --configuration Release --runtime win-x64 --self-contained true --output artifacts/setup
 
-      - name: Assemble package
-        shell: pwsh
-        run: |
-          New-Item -ItemType Directory -Force artifacts/package | Out-Null
-          Copy-Item artifacts/setup/NT.AI.Setup.exe artifacts/package/Setup.exe
-          Set-Content artifacts/package/LEIA-ME.txt "Extraia todo o ZIP. Execute Setup.exe e informe a pasta plugins do CounterStrikeSharp. O plugin e experimental."
-          Compress-Archive -Path artifacts/package/* -DestinationPath artifacts/NT-AI-BOT-Windows.zip -Force
-
-      - name: Upload Windows package
+      - name: Upload only the EXE
         uses: actions/upload-artifact@v4
         with:
-          name: NT-AI-BOT-Windows
-          path: artifacts/NT-AI-BOT-Windows.zip
+          name: NT-AI-BOT-Setup-EXE
+          path: artifacts/setup/NT.AI.Setup.exe
           if-no-files-found: error
           retention-days: 14
