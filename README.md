@@ -31,6 +31,7 @@ O plugin CounterStrikeSharp atual apenas confirma seu carregamento. Ele ainda n�
 - GameObservation.cs: contrato de observações para o adaptador futuro.
 - TeamCommunication.cs: registra mensagens e marcações recebidas, filtrando eventos da equipe configurada.
 - src/NT.AI.Plugin: plugin inicial CounterStrikeSharp que registra o carregamento.
+- tools/NT.Steam.Companion: protótipo independente para detectar o CS2 e fazer backup/restauração da pasta de configurações `cfg`.
 - tests/NT.AI.Core.Tests: testes unitários iniciais.
 
 ## Arquitetura pretendida
@@ -40,6 +41,10 @@ O plugin CounterStrikeSharp atual apenas confirma seu carregamento. Ele ainda n�
 3. **Cérebro NT AI:** memória, avaliação de contexto e dificuldade adaptativa funcionam fora da IA nativa.
 4. **Integração de controle:** camada separada que só poderá ser implementada após confirmar uma interface suportada para assumir o controle dos bots.
 5. **Avaliação:** resultados são medidos e usados para ajustar o desafio de forma gradual.
+
+## Companion para o CS2 padrão da Steam
+
+O NT Steam Companion é um protótipo separado. Ele tenta detectar `cs2.exe` e permite criar/restaurar backups da pasta `game/csgo/cfg`. Ele não altera arquivos internos do jogo, não instala plugins na partida local e não controla os bots. O backup é somente das configurações, não do jogo inteiro. Consulte [docs/STEAM_COMPANION_STATUS.md](docs/STEAM_COMPANION_STATUS.md).
 
 ## Compatibilidade com Treinamento da Steam
 
